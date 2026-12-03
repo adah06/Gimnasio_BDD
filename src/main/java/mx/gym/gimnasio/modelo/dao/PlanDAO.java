@@ -18,7 +18,7 @@ import mx.gym.gimnasio.modelo.beans.membresias.Plan;
  *
  * @author hilce
  */
-public class PlanDAO {
+public class PlanDAO implements CrudDAO<Plan> {
     public List<Plan> obtenerTodos() throws SQLException {
         List<Plan> lista = new ArrayList<>();
         String sql = "SELECT p.id_catalogoPlanes, p.id_plan_base, pb.nombre AS nombre_base, p.nombre, p.duracion_dias, p.precio "
@@ -77,5 +77,18 @@ public class PlanDAO {
             ps.setInt(1, idCatalogoPlanes);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Plan original, Plan cambios) throws SQLException {
+        cambios.setIdPlan(original.getIdPlan());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Plan registro) throws SQLException {
+        return eliminar(registro.getIdPlan());
     }
 }

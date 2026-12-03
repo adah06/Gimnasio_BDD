@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.socios.ContactoEmergencia;
  *
  * @author hilce
  */
-public class ContactoEmergenciaDAO {
+public class ContactoEmergenciaDAO implements CrudDAO<ContactoEmergencia> {
     public List<ContactoEmergencia> obtenerTodos() throws SQLException {
         List<ContactoEmergencia> lista = new ArrayList<>();
         String sql = "SELECT id_socio, telefono, nombre FROM Contacto_Emergencia ORDER BY id_socio, nombre";
@@ -103,5 +103,17 @@ public class ContactoEmergenciaDAO {
             ps.setString(2, telefono);
             return ps.executeUpdate() > 0;
         }
-    }    
+    }
+
+    // ----- Métodos de la interfaz CrudDAO (llave: id_socio + telefono) -----
+
+    @Override
+    public boolean actualizar(ContactoEmergencia original, ContactoEmergencia cambios) throws SQLException {
+        return actualizar(original.getIdSocio(), original.getTelefono(), cambios);
+    }
+
+    @Override
+    public boolean eliminar(ContactoEmergencia registro) throws SQLException {
+        return eliminar(registro.getIdSocio(), registro.getTelefono());
+    }
 }

@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.InscripcionSesion;
  *
  * @author hilce
  */
-public class InscripcionSesionDAO {
+public class InscripcionSesionDAO implements CrudDAO<InscripcionSesion> {
     public List<InscripcionSesion> obtenerTodos() throws SQLException {
         List<InscripcionSesion> lista = new ArrayList<>();
         String sql = "SELECT ins.id_socio, s.nombre_completo AS nombre_socio, ins.id_sesion, ins.fecha_inscripcion, "
@@ -91,5 +91,34 @@ public class InscripcionSesionDAO {
             ps.setInt(2, idSesion);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    /**
+     * Cambia el socio o la sesión de una inscripción (llave compuesta).
+     * Aplica las mismas reglas que insertar cuando cambia el socio o la sesión.
+     */
+    @Override
+    public boolean actualizar(InscripcionSesion original, InscripcionSesion nueva) throws SQLException {
+        try (Connection conn = MySQLConnectionManager.getConnection()) {
+            if (nueva.getIdSocio() != original.getIdSocio() && !tieneMembresiaVigente(conn, nueva.getIdSocio())) {
+                throw new SQLException("Regla de negocio: El socio no tiene una membresía activa y pagada vigente.");
+            }
+            if (nueva.getIdSesion() != original.getIdSesion() && !hayCupoDisponible(conn, nueva.getIdSesion())) {
+                throw new SQLException("Regla de negocio: La sesión ya alcanzó su cupo máximo de asistentes.");
+            }
+            String sql = "UPDATE Inscripcion_Sesion SET id_socio = ?, id_sesion = ? WHERE id_socio = ? AND id_sesion = ?";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, nueva.getIdSocio());
+                ps.setInt(2, nueva.getIdSesion());
+                ps.setInt(3, original.getIdSocio());
+                ps.setInt(4, original.getIdSesion());
+                return ps.executeUpdate() > 0;
+            }
+        }
+    }
+
+    @Override
+    public boolean eliminar(InscripcionSesion registro) throws SQLException {
+        return eliminar(registro.getIdSocio(), registro.getIdSesion());
     }
 }

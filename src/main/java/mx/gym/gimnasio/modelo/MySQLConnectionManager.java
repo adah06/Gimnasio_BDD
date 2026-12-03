@@ -15,9 +15,9 @@ import java.sql.SQLException;
 public class MySQLConnectionManager {
     private static String host = "localhost";
     private static String puerto = "3306";
-    private static String baseDatos = "fitzone_db";
+    private static String baseDatos = "Gimnasio";
     private static String usuario = "root";
-    private static String password = "";
+    private static String password = "mysql";
     
     public static void configurarConexion(String host, String puerto, String baseDatos, String usuario, String password) {
         MySQLConnectionManager.host = host;

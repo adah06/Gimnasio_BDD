@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.Asistencia;
  *
  * @author hilce
  */
-public class AsistenciaDAO {
+public class AsistenciaDAO implements CrudDAO<Asistencia> {
     public List<Asistencia> obtenerTodos() throws SQLException {
         List<Asistencia> lista = new ArrayList<>();
         String sql = "SELECT a.id_asistencia, a.id_socio, s.nombre_completo AS nombre_socio, "
@@ -80,5 +80,18 @@ public class AsistenciaDAO {
             ps.setInt(1, idAsistencia);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Asistencia original, Asistencia cambios) throws SQLException {
+        cambios.setIdAsistencia(original.getIdAsistencia());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Asistencia registro) throws SQLException {
+        return eliminar(registro.getIdAsistencia());
     }
 }

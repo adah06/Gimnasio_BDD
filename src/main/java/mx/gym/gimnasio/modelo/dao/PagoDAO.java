@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.membresias.Pago;
  *
  * @author hilce
  */
-public class PagoDAO {
+public class PagoDAO implements CrudDAO<Pago> {
     public List<Pago> obtenerTodos() throws SQLException {
         List<Pago> lista = new ArrayList<>();
         String sql = "SELECT p.id_pago, p.id_socio, s.nombre_completo AS nombre_socio, p.id_membresia, "
@@ -85,5 +85,18 @@ public class PagoDAO {
             ps.setInt(1, idPago);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Pago original, Pago cambios) throws SQLException {
+        cambios.setIdPago(original.getIdPago());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Pago registro) throws SQLException {
+        return eliminar(registro.getIdPago());
     }
 }

@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.Clase;
  *
  * @author hilce
  */
-public class ClaseDAO {
+public class ClaseDAO implements CrudDAO<Clase> {
     public List<Clase> obtenerTodos() throws SQLException {
         List<Clase> lista = new ArrayList<>();
         String sql = "SELECT c.id_clase, c.id_sucursal, CONCAT(s.colonia, ', ', s.ciudad) AS nombre_sucursal, "
@@ -83,5 +83,18 @@ public class ClaseDAO {
             ps.setInt(1, idClase);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Clase original, Clase cambios) throws SQLException {
+        cambios.setIdClase(original.getIdClase());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Clase registro) throws SQLException {
+        return eliminar(registro.getIdClase());
     }
 }

@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.membresias.Beneficio;
  *
  * @author hilce
  */
-public class BeneficioDAO {
+public class BeneficioDAO implements CrudDAO<Beneficio> {
     public List<Beneficio> obtenerTodos() throws SQLException {
         List<Beneficio> lista = new ArrayList<>();
         String sql = "SELECT id_beneficio, nombre FROM Beneficio ORDER BY id_beneficio";
@@ -57,5 +57,18 @@ public class BeneficioDAO {
             ps.setInt(1, idBeneficio);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Beneficio original, Beneficio cambios) throws SQLException {
+        cambios.setIdBeneficio(original.getIdBeneficio());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Beneficio registro) throws SQLException {
+        return eliminar(registro.getIdBeneficio());
     }
 }

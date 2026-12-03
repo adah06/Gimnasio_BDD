@@ -11,10 +11,11 @@
         <exec.mainClass>mx.gym.gimnasio.Gimnasio</exec.mainClass>
     </properties>
     <dependencies>
-    <dependency>
-        <groupId>com.mysql</groupId>
-        <artifactId>mysql-connector-j</artifactId>
-        <version>26.10.0</version>
-    </dependency>
+        <!-- Driver de MySQL (misma versión que el .jar de ApretonV1) -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>26.10.0</version>
+        </dependency>
     </dependencies>
 </project>

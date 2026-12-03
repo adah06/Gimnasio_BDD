@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.Disciplina;
  *
  * @author hilce
  */
-public class DisciplinaDAO {
+public class DisciplinaDAO implements CrudDAO<Disciplina> {
     public List<Disciplina> obtenerTodos() throws SQLException {
         List<Disciplina> lista = new ArrayList<>();
         String sql = "SELECT id_disciplina, nombre FROM Disciplina ORDER BY id_disciplina";
@@ -57,5 +57,18 @@ public class DisciplinaDAO {
             ps.setInt(1, idDisciplina);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Disciplina original, Disciplina cambios) throws SQLException {
+        cambios.setIdDisciplina(original.getIdDisciplina());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Disciplina registro) throws SQLException {
+        return eliminar(registro.getIdDisciplina());
     }
 }

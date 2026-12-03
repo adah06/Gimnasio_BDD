@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.InstructorDisciplina;
  *
  * @author hilce
  */
-public class InstructorDisciplinaDAO {
+public class InstructorDisciplinaDAO implements CrudDAO<InstructorDisciplina> {
     public List<InstructorDisciplina> obtenerTodos() throws SQLException {
         List<InstructorDisciplina> lista = new ArrayList<>();
         String sql = "SELECT id.id_instructor, i.nombre_completo AS nombre_instructor, "
@@ -60,5 +60,24 @@ public class InstructorDisciplinaDAO {
             ps.setInt(2, idDisciplina);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    /** Cambia la disciplina o el instructor de una asignación (llave compuesta). */
+    @Override
+    public boolean actualizar(InstructorDisciplina original, InstructorDisciplina nuevo) throws SQLException {
+        String sql = "UPDATE Instructor_Disciplina SET id_instructor = ?, id_disciplina = ? WHERE id_instructor = ? AND id_disciplina = ?";
+        try (Connection conn = MySQLConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, nuevo.getIdInstructor());
+            ps.setInt(2, nuevo.getIdDisciplina());
+            ps.setInt(3, original.getIdInstructor());
+            ps.setInt(4, original.getIdDisciplina());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public boolean eliminar(InstructorDisciplina registro) throws SQLException {
+        return eliminar(registro.getIdInstructor(), registro.getIdDisciplina());
     }
 }

@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.Sesion;
  *
  * @author hilce
  */
-public class SesionDAO {
+public class SesionDAO implements CrudDAO<Sesion> {
     public List<Sesion> obtenerTodos() throws SQLException {
         List<Sesion> lista = new ArrayList<>();
         String sql = "SELECT se.id_sesion, se.id_clase, se.fecha_sesion, "
@@ -65,5 +65,18 @@ public class SesionDAO {
             ps.setInt(1, idSesion);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Sesion original, Sesion cambios) throws SQLException {
+        cambios.setIdSesion(original.getIdSesion());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Sesion registro) throws SQLException {
+        return eliminar(registro.getIdSesion());
     }
 }

@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.Encargado;
  *
  * @author hilce
  */
-public class EncargadoDAO {
+public class EncargadoDAO implements CrudDAO<Encargado> {
     public List<Encargado> obtenerTodos() throws SQLException {
         List<Encargado> lista = new ArrayList<>();
         String sql = "SELECT e.id_encargado, e.id_sucursal, CONCAT(s.colonia, ', ', s.ciudad) AS nombre_sucursal, "
@@ -70,5 +70,18 @@ public class EncargadoDAO {
             ps.setInt(1, idEncargado);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ----- Métodos de la interfaz CrudDAO -----
+
+    @Override
+    public boolean actualizar(Encargado original, Encargado cambios) throws SQLException {
+        cambios.setIdEncargado(original.getIdEncargado());
+        return actualizar(cambios);
+    }
+
+    @Override
+    public boolean eliminar(Encargado registro) throws SQLException {
+        return eliminar(registro.getIdEncargado());
     }
 }

@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.membresias.PlanBeneficio;
  *
  * @author hilce
  */
-public class PlanBeneficioDAO {
+public class PlanBeneficioDAO implements CrudDAO<PlanBeneficio> {
     public List<PlanBeneficio> obtenerTodos() throws SQLException {
         List<PlanBeneficio> lista = new ArrayList<>();
         String sql = "SELECT pb.id_catalogoPlanes, p.nombre AS nombre_plan, pb.id_beneficio, b.nombre AS nombre_beneficio "
@@ -55,5 +55,24 @@ public class PlanBeneficioDAO {
             ps.setInt(2, idBeneficio);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    /** Cambia el plan o el beneficio de una relación (llave compuesta). */
+    @Override
+    public boolean actualizar(PlanBeneficio original, PlanBeneficio nuevo) throws SQLException {
+        String sql = "UPDATE Plan_Beneficio SET id_catalogoPlanes = ?, id_beneficio = ? WHERE id_catalogoPlanes = ? AND id_beneficio = ?";
+        try (Connection conn = MySQLConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, nuevo.getIdPlan());
+            ps.setInt(2, nuevo.getIdBeneficio());
+            ps.setInt(3, original.getIdPlan());
+            ps.setInt(4, original.getIdBeneficio());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public boolean eliminar(PlanBeneficio registro) throws SQLException {
+        return eliminar(registro.getIdPlan(), registro.getIdBeneficio());
     }
 }
