@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.Sucursal;
  *
  * @author hilce
  */
-public class SucursalDAO implements CrudDAO<Sucursal> {
+public class SucursalDAO implements CruDAOS<Sucursal> {
     public List<Sucursal> obtenerTodos() throws SQLException {
         List<Sucursal> lista = new ArrayList<>();
         String sql = "SELECT s.id_sucursal, s.id_empresa, e.nombre AS nombre_empresa, s.calle, s.colonia, "
@@ -83,7 +83,7 @@ public class SucursalDAO implements CrudDAO<Sucursal> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+    // ----- Métodos de la interfaz CruDAOS -----
 
     @Override
     public boolean actualizar(Sucursal original, Sucursal cambios) throws SQLException {

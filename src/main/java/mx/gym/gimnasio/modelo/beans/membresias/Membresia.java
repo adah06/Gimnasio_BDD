@@ -16,9 +16,9 @@ public class Membresia {
     private int idPlan;
     private Date fechaInicio;
     private Date fechaVencimiento;
-    private String estado; // activa, vencida, congelada, cancelada
-    private String nombreSocio; // Auxiliar 
-    private String nombrePlan;  // Auxiliar
+    private String estado;
+    private String nombreSocio; 
+    private String nombrePlan;
 
     public Membresia() {
     }

@@ -20,7 +20,8 @@ import mx.gym.gimnasio.modelo.dao.InstructorDAO;
  *
  * @author hilce
  */
-public class VentanaDisponibilidadInstructor extends VentanaBase<DisponibilidadInstructor> {
+public class VentanaDisponibilidadInstructor extends
+             VentanaBase<DisponibilidadInstructor> {
 
     private final InstructorDAO instructorDAO = new InstructorDAO();
     private final DisciplinaDAO disciplinaDAO = new DisciplinaDAO();
@@ -38,7 +39,8 @@ public class VentanaDisponibilidadInstructor extends VentanaBase<DisponibilidadI
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Instructor", "Disciplina", "Horario semanal", "Disponible"};
+        return new String[]{"ID", "Instructor", "Disciplina",
+                            "Horario semanal", "Disponible"};
     }
 
     @Override
@@ -70,18 +72,24 @@ public class VentanaDisponibilidadInstructor extends VentanaBase<DisponibilidadI
 
     @Override
     protected void llenarFormulario(DisponibilidadInstructor d) {
-        seleccionarPorId(cmbInstructor, d.getIdInstructor(), Instructor::getIdInstructor);
-        seleccionarPorId(cmbDisciplina, d.getIdDisciplina(), Disciplina::getIdDisciplina);
-        seleccionarPorId(cmbHorario, d.getIdHorarioSemanal(), HorarioSemanal::getIdHorarioSemanal);
+        seleccionarPorId(cmbInstructor, d.getIdInstructor(),
+                         Instructor::getIdInstructor);
+        seleccionarPorId(cmbDisciplina, d.getIdDisciplina(),
+                         Disciplina::getIdDisciplina);
+        seleccionarPorId(cmbHorario, d.getIdHorarioSemanal(),
+                         HorarioSemanal::getIdHorarioSemanal);
         chkDisponible.setSelected(d.isDisponible());
     }
 
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
-                Validacion.validarSeleccion(seleccion(cmbInstructor), "un instructor"),
-                Validacion.validarSeleccion(seleccion(cmbDisciplina), "una disciplina"),
-                Validacion.validarSeleccion(seleccion(cmbHorario), "un horario semanal"));
+                Validacion.validarSeleccion(seleccion(cmbInstructor),
+                                            "un instructor"),
+                Validacion.validarSeleccion(seleccion(cmbDisciplina),
+                                            "una disciplina"),
+                Validacion.validarSeleccion(seleccion(cmbHorario),
+                                            "un horario semanal"));
     }
 
     @Override

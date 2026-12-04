@@ -18,7 +18,8 @@ public class Encargado {
     public Encargado() {
     }
 
-    public Encargado(int idEncargado, int idSucursal, String nombreCompleto, String datosContacto) {
+    public Encargado(int idEncargado, int idSucursal, String nombreCompleto,
+                     String datosContacto) {
         this.idEncargado = idEncargado;
         this.idSucursal = idSucursal;
         this.nombreCompleto = nombreCompleto;

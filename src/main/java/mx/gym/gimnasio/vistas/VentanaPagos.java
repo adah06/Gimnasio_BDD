@@ -14,8 +14,6 @@ import mx.gym.gimnasio.modelo.dao.SocioDAO;
 
 /**
  * Consulta y modificación de la tabla Pago.
- * Revisa que la membresía elegida sea del socio elegido. Si el periodo
- * cubierto se deja vacío se llena con las fechas de la membresía.
  *
  * @author hilce
  */
@@ -39,15 +37,15 @@ public class VentanaPagos extends VentanaBase<Pago> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Socio", "Membresía", "Empresa", "Fecha", "Monto",
-            "Método", "Periodo cubierto"};
+        return new String[]{"ID", "Socio", "Membresía", "Empresa", "Fecha",
+            "Monto", "Método", "Periodo cubierto"};
     }
 
     @Override
     protected Object[] fila(Pago p) {
         return new Object[]{p.getIdPago(), p.getNombreSocio(), p.getIdMembresia(),
-            p.getNombreEmpresa(), p.getFechaPago(), String.format("$%,.2f", p.getMonto()),
-            p.getMetodoPago(), p.getPeriodoCubierto()};
+                p.getNombreEmpresa(), p.getFechaPago(), String.format("$%,.2f",
+                p.getMonto()), p.getMetodoPago(), p.getPeriodoCubierto()};
     }
 
     @Override
@@ -64,10 +62,10 @@ public class VentanaPagos extends VentanaBase<Pago> {
         cmbEmpresa = agregarCombo("Empresa:");
         txtFecha = agregarCampoFecha("Fecha de pago:");
         txtMonto = agregarCampoTexto("Monto ($):");
-        cmbMetodo = agregarOpciones("Método de pago:", true, "Efectivo", "Tarjeta de débito",
-                "Tarjeta de crédito", "Transferencia");
+        cmbMetodo = agregarOpciones("Método de pago:", true, "Efectivo",
+                                    "Tarjeta de débito", "Tarjeta de crédito",
+                                    "Transferencia");
         txtPeriodo = agregarCampoTexto("Periodo cubierto:");
-        txtPeriodo.setToolTipText("Si lo deja vacío se llena con las fechas de la membresía");
     }
 
     @Override
@@ -80,7 +78,8 @@ public class VentanaPagos extends VentanaBase<Pago> {
     @Override
     protected void llenarFormulario(Pago p) {
         seleccionarPorId(cmbSocio, p.getIdSocio(), Socio::getIdSocio);
-        seleccionarPorId(cmbMembresia, p.getIdMembresia(), Membresia::getIdMembresia);
+        seleccionarPorId(cmbMembresia, p.getIdMembresia(),
+                         Membresia::getIdMembresia);
         seleccionarPorId(cmbEmpresa, p.getIdEmpresa(), Empresa::getIdEmpresa);
         txtFecha.setText(mostrar(p.getFechaPago()));
         txtMonto.setText(String.format("%.2f", p.getMonto()));
@@ -92,12 +91,14 @@ public class VentanaPagos extends VentanaBase<Pago> {
     protected String validarFormulario() {
         String error = Validacion.primerError(
                 Validacion.validarSeleccion(seleccion(cmbSocio), "un socio"),
-                Validacion.validarSeleccion(seleccion(cmbMembresia), "una membresía"),
+                Validacion.validarSeleccion(seleccion(cmbMembresia),
+                                            "una membresía"),
                 Validacion.validarSeleccion(seleccion(cmbEmpresa), "una empresa"),
                 Validacion.validarFecha(txtFecha.getText(), "Fecha de pago"),
                 Validacion.validarMonto(txtMonto.getText(), "Monto", false),
                 Validacion.validarTexto(opcion(cmbMetodo), "Método de pago", 40),
-                Validacion.validarTextoOpcional(txtPeriodo.getText(), "Periodo cubierto", 60));
+                Validacion.validarTextoOpcional(txtPeriodo.getText(),
+                                                "Periodo cubierto", 60));
         if (error != null) {
             return error;
         }
@@ -115,10 +116,11 @@ public class VentanaPagos extends VentanaBase<Pago> {
         Socio socio = seleccion(cmbSocio);
         Membresia membresia = seleccion(cmbMembresia);
         Empresa empresa = seleccion(cmbEmpresa);
-        // Mismo formato que los datos de la BD: "2026-11-22 a 2026-12-22"
+ 
         String periodo = textoONulo(txtPeriodo);
         if (periodo == null) {
-            periodo = membresia.getFechaInicio() + " a " + membresia.getFechaVencimiento();
+            periodo = membresia.getFechaInicio() + " a " + 
+                      membresia.getFechaVencimiento();
         }
         Pago pago = new Pago(0, socio.getIdSocio(), membresia.getIdMembresia(),
                 fecha(txtFecha), decimal(txtMonto), opcion(cmbMetodo), periodo);

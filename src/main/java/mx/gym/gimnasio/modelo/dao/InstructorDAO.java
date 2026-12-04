@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.Instructor;
  *
  * @author hilce
  */
-public class InstructorDAO implements CrudDAO<Instructor> {
+public class InstructorDAO implements CruDAOS<Instructor> {
     public List<Instructor> obtenerTodos() throws SQLException {
         List<Instructor> lista = new ArrayList<>();
         String sql = "SELECT i.id_instructor, i.id_sucursal_base, i.nombre_completo, i.id_encargado, "
@@ -72,7 +72,7 @@ public class InstructorDAO implements CrudDAO<Instructor> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+    // ----- Métodos de la interfaz CruDAOS -----
 
     @Override
     public boolean actualizar(Instructor original, Instructor cambios) throws SQLException {

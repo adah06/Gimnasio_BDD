@@ -10,8 +10,7 @@ import mx.gym.gimnasio.modelo.dao.InstructorDAO;
 import mx.gym.gimnasio.modelo.dao.InstructorDisciplinaDAO;
 
 /**
- * Consulta y modificación de la tabla Instructor_Disciplina (qué disciplinas
- * imparte cada instructor).
+ * Consulta y modificación de la tabla Instructor_Disciplina
  *
  * @author hilce
  */
@@ -29,7 +28,8 @@ public class VentanaInstructorDisciplinas extends VentanaBase<InstructorDiscipli
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID instructor", "Instructor", "ID disciplina", "Disciplina"};
+        return new String[]{"ID instructor", "Instructor",
+                            "ID disciplina", "Disciplina"};
     }
 
     @Override
@@ -57,21 +57,26 @@ public class VentanaInstructorDisciplinas extends VentanaBase<InstructorDiscipli
 
     @Override
     protected void llenarFormulario(InstructorDisciplina item) {
-        seleccionarPorId(cmbInstructor, item.getIdInstructor(), Instructor::getIdInstructor);
-        seleccionarPorId(cmbDisciplina, item.getIdDisciplina(), Disciplina::getIdDisciplina);
+        seleccionarPorId(cmbInstructor, item.getIdInstructor(),
+                         Instructor::getIdInstructor);
+        seleccionarPorId(cmbDisciplina, item.getIdDisciplina(),
+                         Disciplina::getIdDisciplina);
     }
 
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
-                Validacion.validarSeleccion(seleccion(cmbInstructor), "un instructor"),
-                Validacion.validarSeleccion(seleccion(cmbDisciplina), "una disciplina"));
+                Validacion.validarSeleccion(seleccion(cmbInstructor),
+                                            "un instructor"),
+                Validacion.validarSeleccion(seleccion(cmbDisciplina),
+                                            "una disciplina"));
     }
 
     @Override
     protected InstructorDisciplina crearDesdeFormulario() {
         Instructor instructor = seleccion(cmbInstructor);
         Disciplina disciplina = seleccion(cmbDisciplina);
-        return new InstructorDisciplina(instructor.getIdInstructor(), disciplina.getIdDisciplina());
+        return new InstructorDisciplina(instructor.getIdInstructor(),
+                                        disciplina.getIdDisciplina());
     }
 }

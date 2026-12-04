@@ -18,7 +18,7 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.Maquina;
  *
  * @author hilce
  */
-public class MaquinaDAO implements CrudDAO<Maquina> {
+public class MaquinaDAO implements CruDAOS<Maquina> {
     public List<Maquina> obtenerTodos() throws SQLException {
         List<Maquina> lista = new ArrayList<>();
         String sql = "SELECT m.id_sucursal, CONCAT(s.colonia, ', ', s.ciudad) AS nombre_sucursal, "
@@ -87,7 +87,7 @@ public class MaquinaDAO implements CrudDAO<Maquina> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO (llave: id_sucursal + num_inventario) -----
+    // ----- Métodos de la interfaz CruDAOS (llave: id_sucursal + num_inventario) -----
 
     @Override
     public boolean actualizar(Maquina original, Maquina cambios) throws SQLException {

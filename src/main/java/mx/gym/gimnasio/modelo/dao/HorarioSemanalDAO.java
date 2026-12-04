@@ -15,7 +15,7 @@ import mx.gym.gimnasio.modelo.beans.clases.HorarioSemanal;
  *
  * @author hilce
  */
-public class HorarioSemanalDAO implements CrudDAO<HorarioSemanal> {
+public class HorarioSemanalDAO implements CruDAOS<HorarioSemanal> {
 
     @Override
     public List<HorarioSemanal> obtenerTodos() throws SQLException {

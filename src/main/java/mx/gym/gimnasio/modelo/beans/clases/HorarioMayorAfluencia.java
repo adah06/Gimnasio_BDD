@@ -23,7 +23,9 @@ public class HorarioMayorAfluencia {
     public HorarioMayorAfluencia() {
     }
 
-    public HorarioMayorAfluencia(int idMayorAfluencia, int idHorarioSemanal, int idSucursal, Date fecha, String nivelAfluencia, Integer asistenciasPromedio, String observaciones) {
+    public HorarioMayorAfluencia(int idMayorAfluencia, int idHorarioSemanal,
+                           int idSucursal, Date fecha, String nivelAfluencia,
+                           Integer asistenciasPromedio, String observaciones) {
         this.idMayorAfluencia = idMayorAfluencia;
         this.idHorarioSemanal = idHorarioSemanal;
         this.idSucursal = idSucursal;

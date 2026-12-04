@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.InscripcionSesion;
  *
  * @author hilce
  */
-public class InscripcionSesionDAO implements CrudDAO<InscripcionSesion> {
+public class InscripcionSesionDAO implements CruDAOS<InscripcionSesion> {
     public List<InscripcionSesion> obtenerTodos() throws SQLException {
         List<InscripcionSesion> lista = new ArrayList<>();
         String sql = "SELECT ins.id_socio, s.nombre_completo AS nombre_socio, ins.id_sesion, ins.fecha_inscripcion, "

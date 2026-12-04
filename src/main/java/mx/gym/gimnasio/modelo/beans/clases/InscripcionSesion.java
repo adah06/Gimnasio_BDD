@@ -14,13 +14,14 @@ public class InscripcionSesion {
     private int idSocio;
     private int idSesion;
     private Timestamp fechaInscripcion;
-    private String nombreSocio;       // Auxiliar 
-    private String descripcionSesion; // Auxiliar
+    private String nombreSocio; 
+    private String descripcionSesion;
 
     public InscripcionSesion() {
     }
 
-    public InscripcionSesion(int idSocio, int idSesion, Timestamp fechaInscripcion) {
+    public InscripcionSesion(int idSocio, int idSesion,
+                             Timestamp fechaInscripcion) {
         this.idSocio = idSocio;
         this.idSesion = idSesion;
         this.fechaInscripcion = fechaInscripcion;

@@ -18,7 +18,7 @@ import mx.gym.gimnasio.modelo.beans.socios.Socio;
  *
  * @author hilce
  */
-public class SocioDAO implements CrudDAO<Socio> {
+public class SocioDAO implements CruDAOS<Socio> {
     public List<Socio> obtenerTodos() throws SQLException {
         List<Socio> lista = new ArrayList<>();
         String sql = "SELECT id_socio, nombre_completo, fecha_nacimiento, calle, colonia, ciudad, codigo_postal, correo_electronico FROM Socio ORDER BY id_socio";
@@ -89,7 +89,7 @@ public class SocioDAO implements CrudDAO<Socio> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+    // ----- Métodos de la interfaz CruDAOS -----
 
     @Override
     public boolean actualizar(Socio original, Socio cambios) throws SQLException {

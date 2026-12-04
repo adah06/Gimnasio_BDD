@@ -23,7 +23,9 @@ public class Socio {
     public Socio() {
     }
 
-    public Socio(int idSocio, String nombreCompleto, Date fechaNacimiento, String calle, String colonia, String ciudad, String codigoPostal, String correoElectronico) {
+    public Socio(int idSocio, String nombreCompleto, Date fechaNacimiento,
+                 String calle, String colonia, String ciudad,
+                 String codigoPostal,String correoElectronico) {
         this.idSocio = idSocio;
         this.nombreCompleto = nombreCompleto;
         this.fechaNacimiento = fechaNacimiento;

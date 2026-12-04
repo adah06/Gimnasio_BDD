@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.SucursalCatalogo;
  *
  * @author hilce
  */
-public class SucursalCatalogoDAO implements CrudDAO<SucursalCatalogo> {
+public class SucursalCatalogoDAO implements CruDAOS<SucursalCatalogo> {
     public List<SucursalCatalogo> obtenerTodos() throws SQLException {
         List<SucursalCatalogo> lista = new ArrayList<>();
         String sql = "SELECT sc.id_sucursal, CONCAT(s.colonia, ', ', s.ciudad) AS nombre_sucursal, "

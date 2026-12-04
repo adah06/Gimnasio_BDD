@@ -17,24 +17,28 @@ import mx.gym.gimnasio.modelo.beans.clases.Clase;
  *
  * @author hilce
  */
-public class ClaseDAO implements CrudDAO<Clase> {
+public class ClaseDAO implements CruDAOS<Clase> {
     public List<Clase> obtenerTodos() throws SQLException {
         List<Clase> lista = new ArrayList<>();
-        String sql = "SELECT c.id_clase, c.id_sucursal, CONCAT(s.colonia, ', ', s.ciudad) AS nombre_sucursal, "
-                   + "c.id_disciplina, d.nombre AS nombre_disciplina, c.id_instructor, i.nombre_completo AS nombre_instructor, "
-                   + "c.dia_semana, c.hora_inicio, c.hora_fin, c.cupo_maximo "
-                   + "FROM Clase c "
-                   + "INNER JOIN Sucursales s ON c.id_sucursal = s.id_sucursal "
-                   + "INNER JOIN Disciplina d ON c.id_disciplina = d.id_disciplina "
-                   + "INNER JOIN Instructor i ON c.id_instructor = i.id_instructor ORDER BY c.id_clase";
+        String sql = "SELECT c.id_clase, c.id_sucursal, CONCAT"
+                   + " (s.colonia,', ', s.ciudad) AS nombre_sucursal, "
+                   + " c.id_disciplina, d.nombre AS nombre_disciplina,"
+                   + " c.id_instructor, i.nombre_completo AS nombre_instructor, "
+                   + " c.dia_semana, c.hora_inicio, c.hora_fin, c.cupo_maximo "
+                   + " FROM Clase c "
+                   + " INNER JOIN Sucursales s ON c.id_sucursal = s.id_sucursal "
+                   + " INNER JOIN Disciplina d ON c.id_disciplina = d.id_disciplina "
+                   + "INNER JOIN Instructor i ON "
+                   + "c.id_instructor = i.id_instructor ORDER BY c.id_clase";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 Clase c = new Clase(
-                    rs.getInt("id_clase"), rs.getInt("id_sucursal"), rs.getInt("id_disciplina"),
-                    rs.getInt("id_instructor"), rs.getString("dia_semana"),
-                    rs.getTime("hora_inicio"), rs.getTime("hora_fin"), rs.getInt("cupo_maximo")
+                    rs.getInt("id_clase"), rs.getInt("id_sucursal"),
+                    rs.getInt("id_disciplina"), rs.getInt("id_instructor"),
+                    rs.getString("dia_semana"), rs.getTime("hora_inicio"),
+                    rs.getTime("hora_fin"), rs.getInt("cupo_maximo")
                 );
                 c.setNombreSucursal(rs.getString("nombre_sucursal"));
                 c.setNombreDisciplina(rs.getString("nombre_disciplina"));
@@ -46,7 +50,9 @@ public class ClaseDAO implements CrudDAO<Clase> {
     }
 
     public boolean insertar(Clase c) throws SQLException {
-        String sql = "INSERT INTO Clase (id_sucursal, id_disciplina, id_instructor, dia_semana, hora_inicio, hora_fin, cupo_maximo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Clase (id_sucursal, id_disciplina,"
+                   + "id_instructor, dia_semana, hora_inicio, hora_fin,"
+                   + "cupo_maximo) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, c.getIdSucursal());
@@ -61,7 +67,9 @@ public class ClaseDAO implements CrudDAO<Clase> {
     }
 
     public boolean actualizar(Clase c) throws SQLException {
-        String sql = "UPDATE Clase SET id_sucursal = ?, id_disciplina = ?, id_instructor = ?, dia_semana = ?, hora_inicio = ?, hora_fin = ?, cupo_maximo = ? WHERE id_clase = ?";
+        String sql = "UPDATE Clase SET id_sucursal = ?, id_disciplina = ?,"
+                   + "id_instructor = ?, dia_semana = ?, hora_inicio = ?,"
+                   + "hora_fin = ?, cupo_maximo = ? WHERE id_clase = ?";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, c.getIdSucursal());
@@ -85,7 +93,7 @@ public class ClaseDAO implements CrudDAO<Clase> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+     // Métodos para (CRUD) DAOs
 
     @Override
     public boolean actualizar(Clase original, Clase cambios) throws SQLException {

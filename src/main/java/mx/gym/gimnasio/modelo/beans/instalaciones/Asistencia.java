@@ -17,13 +17,14 @@ public class Asistencia {
     private int idSucursal;
     private Date fechaIngreso;
     private Time horaIngreso;
-    private String nombreSocio;    // Auxiliar
-    private String nombreSucursal; // Auxiliar
+    private String nombreSocio;
+    private String nombreSucursal;
 
     public Asistencia() {
     }
 
-    public Asistencia(int idAsistencia, int idSocio, int idSucursal, Date fechaIngreso, Time horaIngreso) {
+    public Asistencia(int idAsistencia, int idSocio, int idSucursal,
+                      Date fechaIngreso, Time horaIngreso) {
         this.idAsistencia = idAsistencia;
         this.idSocio = idSocio;
         this.idSucursal = idSucursal;

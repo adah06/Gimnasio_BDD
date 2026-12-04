@@ -16,7 +16,7 @@ import mx.gym.gimnasio.modelo.dao.InstructorDAO;
 import mx.gym.gimnasio.modelo.dao.SucursalDAO;
 
 /**
- * Consulta y modificación de la tabla Horario_Semanal. La clase es opcional.
+ * Consulta y modificación de la tabla Horario_Semanal.
  *
  * @author hilce
  */
@@ -40,7 +40,8 @@ public class VentanaHorariosSemanales extends VentanaBase<HorarioSemanal> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Sucursal", "Clase", "Instructor", "Día", "Inicio", "Fin"};
+        return new String[]{"ID", "Sucursal", "Clase", "Instructor",
+                            "Día", "Inicio", "Fin"};
     }
 
     @Override
@@ -80,9 +81,11 @@ public class VentanaHorariosSemanales extends VentanaBase<HorarioSemanal> {
 
     @Override
     protected void llenarFormulario(HorarioSemanal h) {
-        seleccionarPorId(cmbSucursal, h.getIdSucursal(), Sucursal::getIdSucursal);
+        seleccionarPorId(cmbSucursal, h.getIdSucursal(),
+                         Sucursal::getIdSucursal);
         seleccionarPorId(cmbClase, h.getIdClase(), Clase::getIdClase);
-        seleccionarPorId(cmbInstructor, h.getIdInstructor(), Instructor::getIdInstructor);
+        seleccionarPorId(cmbInstructor, h.getIdInstructor(),
+                         Instructor::getIdInstructor);
         cmbDia.setSelectedItem(h.getDiaSemana());
         txtInicio.setText(mostrar(h.getHoraInicio()));
         txtFin.setText(mostrar(h.getHoraFin()));
@@ -91,27 +94,31 @@ public class VentanaHorariosSemanales extends VentanaBase<HorarioSemanal> {
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
-                Validacion.validarSeleccion(seleccion(cmbSucursal), "una sucursal"),
-                Validacion.validarSeleccion(seleccion(cmbInstructor), "un instructor"),
-                Validacion.validarSeleccion(cmbDia.getSelectedItem(), "un día"),
+                Validacion.validarSeleccion(seleccion(cmbSucursal),
+                                            "una sucursal"),
+                Validacion.validarSeleccion(seleccion(cmbInstructor),
+                                            "un instructor"),
+                Validacion.validarSeleccion(cmbDia.getSelectedItem(), "un dia"),
                 Validacion.validarHora(txtInicio.getText(), "Hora de inicio"),
                 Validacion.validarHora(txtFin.getText(), "Hora de fin"),
-                Validacion.validarRangoHoras(txtInicio.getText(), txtFin.getText()));
+                Validacion.validarRangoHoras(txtInicio.getText(),
+                                             txtFin.getText()));
     }
 
     @Override
     protected HorarioSemanal crearDesdeFormulario() {
         Sucursal sucursal = seleccion(cmbSucursal);
-        Clase clase = seleccion(cmbClase); // puede ser null ("ninguno")
+        Clase clase = seleccion(cmbClase);
         Instructor instructor = seleccion(cmbInstructor);
         return new HorarioSemanal(0, sucursal.getIdSucursal(),
-                clase == null ? null : clase.getIdClase(), instructor.getIdInstructor(),
+                clase == null ? null : clase.getIdClase(),
+                         instructor.getIdInstructor(),
                 opcion(cmbDia), hora(txtInicio), hora(txtFin));
     }
 
     @Override
     protected String avisoAlEliminar(HorarioSemanal h) {
-        return "También se borrarán su registro de mayor afluencia y la disponibilidad "
-                + "de instructores en ese horario.";
+        return "También se borrara el registro de mayor afluencia"
+                + "y la disponibilidad de instructores en ese horario.";
     }
 }

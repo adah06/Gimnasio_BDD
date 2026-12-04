@@ -7,8 +7,8 @@ package mx.gym.gimnasio.vistas;
  */
 public final class Dias {
 
-    public static final String[] TODOS = {"Lunes", "Martes", "Miércoles", "Jueves",
-        "Viernes", "Sábado", "Domingo"};
+    public static final String[] TODOS = {"Lunes", "Martes", "Miércoles",
+                                    "Jueves", "Viernes", "Sábado", "Domingo"};
 
     private Dias() {
     }

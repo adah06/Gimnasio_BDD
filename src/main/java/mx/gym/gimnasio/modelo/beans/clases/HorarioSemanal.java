@@ -24,7 +24,8 @@ public class HorarioSemanal {
     public HorarioSemanal() {
     }
 
-    public HorarioSemanal(int idHorarioSemanal, int idSucursal, Integer idClase, int idInstructor, String diaSemana, Time horaInicio, Time horaFin) {
+    public HorarioSemanal(int idHorarioSemanal, int idSucursal, Integer idClase,
+            int idInstructor, String diaSemana, Time horaInicio, Time horaFin) {
         this.idHorarioSemanal = idHorarioSemanal;
         this.idSucursal = idSucursal;
         this.idClase = idClase;

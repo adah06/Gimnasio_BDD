@@ -10,7 +10,7 @@ import mx.gym.gimnasio.modelo.dao.PlanBeneficioDAO;
 import mx.gym.gimnasio.modelo.dao.PlanDAO;
 
 /**
- * Consulta y modificación de la tabla Plan_Beneficio (beneficios de cada plan).
+ * Consulta y modificación de la tabla Plan_Beneficio.
  *
  * @author hilce
  */
@@ -33,8 +33,8 @@ public class VentanaPlanBeneficios extends VentanaBase<PlanBeneficio> {
 
     @Override
     protected Object[] fila(PlanBeneficio pb) {
-        return new Object[]{pb.getIdPlan(), pb.getNombrePlan(), pb.getIdBeneficio(),
-            pb.getNombreBeneficio()};
+        return new Object[]{pb.getIdPlan(), pb.getNombrePlan(),
+                            pb.getIdBeneficio(), pb.getNombreBeneficio()};
     }
 
     @Override
@@ -57,14 +57,16 @@ public class VentanaPlanBeneficios extends VentanaBase<PlanBeneficio> {
     @Override
     protected void llenarFormulario(PlanBeneficio pb) {
         seleccionarPorId(cmbPlan, pb.getIdPlan(), Plan::getIdPlan);
-        seleccionarPorId(cmbBeneficio, pb.getIdBeneficio(), Beneficio::getIdBeneficio);
+        seleccionarPorId(cmbBeneficio, pb.getIdBeneficio(),
+                         Beneficio::getIdBeneficio);
     }
 
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
                 Validacion.validarSeleccion(seleccion(cmbPlan), "un plan"),
-                Validacion.validarSeleccion(seleccion(cmbBeneficio), "un beneficio"));
+                Validacion.validarSeleccion(seleccion(cmbBeneficio),
+                                            "un beneficio"));
     }
 
     @Override

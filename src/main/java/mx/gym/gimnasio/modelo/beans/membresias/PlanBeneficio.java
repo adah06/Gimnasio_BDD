@@ -11,8 +11,8 @@ package mx.gym.gimnasio.modelo.beans.membresias;
 public class PlanBeneficio {
     private int idPlan;
     private int idBeneficio;
-    private String nombrePlan; // Auxiliar 
-    private String nombreBeneficio; //Auxiliar
+    private String nombrePlan; 
+    private String nombreBeneficio;
 
     public PlanBeneficio() {
     }

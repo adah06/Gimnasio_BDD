@@ -19,7 +19,8 @@ public class MySQLConnectionManager {
     private static String usuario = "root";
     private static String password = "mysql";
     
-    public static void configurarConexion(String host, String puerto, String baseDatos, String usuario, String password) {
+    public static void configurarConexion(String host, String puerto,
+                        String baseDatos, String usuario, String password) {
         MySQLConnectionManager.host = host;
         MySQLConnectionManager.puerto = puerto;
         MySQLConnectionManager.baseDatos = baseDatos;
@@ -30,7 +31,7 @@ public class MySQLConnectionManager {
 
     public static Connection getConnection() throws SQLException {
         String url = "jdbc:mysql://" + host + ":" + puerto + "/" + baseDatos
-                   + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Mexico_City";
+      + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Mexico_City";
         return DriverManager.getConnection(url, usuario, password);
     }
     

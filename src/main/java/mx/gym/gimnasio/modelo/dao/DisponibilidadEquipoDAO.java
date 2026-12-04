@@ -14,7 +14,7 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.DisponibilidadEquipo;
  *
  * @author hilce
  */
-public class DisponibilidadEquipoDAO implements CrudDAO<DisponibilidadEquipo> {
+public class DisponibilidadEquipoDAO implements CruDAOS<DisponibilidadEquipo> {
 
     @Override
     public List<DisponibilidadEquipo> obtenerTodos() throws SQLException {

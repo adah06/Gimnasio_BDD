@@ -83,19 +83,22 @@ public class VentanaSucursales extends VentanaBase<Sucursal> {
                 Validacion.validarTexto(txtCiudad.getText(), "Ciudad", 80),
                 Validacion.validarCodigoPostal(txtCodigoPostal.getText()),
                 Validacion.validarTelefono(txtTelefono.getText(), "Teléfono"),
-                Validacion.validarTexto(txtHorario.getText(), "Horario de atención", 100));
+                Validacion.validarTexto(txtHorario.getText(),
+                                        "Horario de atención", 100));
     }
 
     @Override
     protected Sucursal crearDesdeFormulario() {
         Empresa empresa = seleccion(cmbEmpresa);
-        return new Sucursal(0, empresa.getIdEmpresa(), texto(txtCalle), texto(txtColonia),
-                texto(txtCiudad), texto(txtCodigoPostal), texto(txtTelefono), texto(txtHorario));
+        return new Sucursal(0, empresa.getIdEmpresa(), texto(txtCalle),
+                    texto(txtColonia), texto(txtCiudad), texto(txtCodigoPostal), 
+                    texto(txtTelefono), texto(txtHorario));
     }
 
     @Override
     protected String avisoAlEliminar(Sucursal s) {
-        return "También se borrarán su encargado, sus máquinas, sus horarios (con su "
-                + "afluencia y disponibilidad) y los planes asignados a la sucursal.";
+        return "También se eliminará al encargado, máquinas, horarios"
+                + "(con su afluencia y disponibilidad) y los planes asignados"
+                + "a la sucursal.";
     }
 }

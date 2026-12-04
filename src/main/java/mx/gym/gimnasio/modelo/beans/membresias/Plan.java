@@ -12,7 +12,7 @@ public class Plan {
     private int idPlan;
     private Integer idPlanBase;
     private String nombre;
-    private String nombrePlanBase; //Auxiliar
+    private String nombrePlanBase;
     private int duracionDias;
     private double precio;
 

@@ -10,7 +10,6 @@ import mx.gym.gimnasio.modelo.dao.MaquinaDAO;
 
 /**
  * Consulta y modificación de la tabla Disponibilidad_Equipo.
- * La máquina se elige de una lista porque su llave es (sucursal, núm. inventario).
  *
  * @author hilce
  */
@@ -31,15 +30,16 @@ public class VentanaDisponibilidadEquipo extends VentanaBase<DisponibilidadEquip
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Sucursal", "Núm. inventario", "Día", "Inicio", "Fin",
+        return new String[]{"ID", "Sucursal", "Núm. inventario",
+                            "Día", "Inicio", "Fin",
             "Cantidad total", "Cantidad ocupada"};
     }
 
     @Override
     protected Object[] fila(DisponibilidadEquipo d) {
-        return new Object[]{d.getIdDispEquipo(), d.getNombreSucursal(), d.getNumInventario(),
-            d.getDiaSemana(), mostrar(d.getHoraInicio()), mostrar(d.getHoraFin()),
-            d.getCantidadTotal(), d.getCantidadOcupada()};
+        return new Object[]{d.getIdDispEquipo(), d.getNombreSucursal(),
+            d.getNumInventario(), d.getDiaSemana(), mostrar(d.getHoraInicio()),
+            mostrar(d.getHoraFin()), d.getCantidadTotal(), d.getCantidadOcupada()};
     }
 
     @Override
@@ -50,9 +50,9 @@ public class VentanaDisponibilidadEquipo extends VentanaBase<DisponibilidadEquip
 
     @Override
     protected void crearCampos() {
-        cmbMaquina = agregarCombo("Máquina:", (Maquina m) -> m.getNombreSucursal()
+        cmbMaquina = agregarCombo("Maquina:", (Maquina m) -> m.getNombreSucursal()
                 + " - #" + m.getNumInventario() + " " + m.getTipo());
-        cmbDia = agregarOpciones("Día:", false, Dias.TODOS);
+        cmbDia = agregarOpciones("Dia:", false, Dias.TODOS);
         txtInicio = agregarCampoHora("Hora de inicio:");
         txtFin = agregarCampoHora("Hora de fin:");
         txtTotal = agregarCampoTexto("Cantidad total:");
@@ -85,15 +85,18 @@ public class VentanaDisponibilidadEquipo extends VentanaBase<DisponibilidadEquip
     @Override
     protected String validarFormulario() {
         String error = Validacion.primerError(
-                Validacion.validarSeleccion(seleccion(cmbMaquina), "una máquina"),
-                Validacion.validarSeleccion(cmbDia.getSelectedItem(), "un día"),
+                Validacion.validarSeleccion(seleccion(cmbMaquina), "una maquina"),
+                Validacion.validarSeleccion(cmbDia.getSelectedItem(), "un dia"),
                 Validacion.validarHora(txtInicio.getText(), "Hora de inicio"),
                 Validacion.validarHora(txtFin.getText(), "Hora de fin"),
                 Validacion.validarRangoHoras(txtInicio.getText(), txtFin.getText()),
-                Validacion.validarEntero(txtTotal.getText(), "Cantidad total", 0, 10000),
-                Validacion.validarEntero(txtOcupada.getText(), "Cantidad ocupada", 0, 10000));
+                Validacion.validarEntero(txtTotal.getText(),
+                                        "Cantidad total", 0, 10000),
+                Validacion.validarEntero(txtOcupada.getText(),
+                                        "Cantidad ocupada", 0, 10000));
         if (error == null && entero(txtOcupada) > entero(txtTotal)) {
-            error = "La cantidad ocupada no puede ser mayor que la cantidad total.";
+            error = "La cantidad ocupada no puede ser mayor que"
+                  + "la cantidad total.";
         }
         return error;
     }
@@ -101,7 +104,8 @@ public class VentanaDisponibilidadEquipo extends VentanaBase<DisponibilidadEquip
     @Override
     protected DisponibilidadEquipo crearDesdeFormulario() {
         Maquina maquina = seleccion(cmbMaquina);
-        return new DisponibilidadEquipo(0, maquina.getIdSucursal(), maquina.getNumInventario(),
+        return new DisponibilidadEquipo(0, maquina.getIdSucursal(),
+                 maquina.getNumInventario(),
                 opcion(cmbDia), hora(txtInicio), hora(txtFin), entero(txtTotal),
                 entero(txtOcupada));
     }

@@ -17,11 +17,13 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.Asistencia;
  *
  * @author hilce
  */
-public class AsistenciaDAO implements CrudDAO<Asistencia> {
+public class AsistenciaDAO implements CruDAOS<Asistencia> {
     public List<Asistencia> obtenerTodos() throws SQLException {
         List<Asistencia> lista = new ArrayList<>();
-        String sql = "SELECT a.id_asistencia, a.id_socio, s.nombre_completo AS nombre_socio, "
-                   + "a.id_sucursal, CONCAT(su.colonia, ', ', su.ciudad) AS nombre_sucursal, "
+        String sql = "SELECT a.id_asistencia, a.id_socio,"
+                   + "s.nombre_completo AS nombre_socio, "
+                   + "a.id_sucursal, CONCAT(su.colonia,"
+                   + "', ',su.ciudad) AS nombre_sucursal, "
                    + "a.fecha_ingreso, a.hora_ingreso "
                    + "FROM Asistencia a "
                    + "INNER JOIN Socio s ON a.id_socio = s.id_socio "
@@ -32,8 +34,9 @@ public class AsistenciaDAO implements CrudDAO<Asistencia> {
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 Asistencia a = new Asistencia(
-                    rs.getInt("id_asistencia"), rs.getInt("id_socio"), rs.getInt("id_sucursal"),
-                    rs.getDate("fecha_ingreso"), rs.getTime("hora_ingreso")
+                    rs.getInt("id_asistencia"), rs.getInt("id_socio"),
+                    rs.getInt("id_sucursal"), rs.getDate("fecha_ingreso"),
+                    rs.getTime("hora_ingreso")
                 );
                 a.setNombreSocio(rs.getString("nombre_socio"));
                 a.setNombreSucursal(rs.getString("nombre_sucursal"));
@@ -47,9 +50,11 @@ public class AsistenciaDAO implements CrudDAO<Asistencia> {
         try (Connection conn = MySQLConnectionManager.getConnection()) {
             InscripcionSesionDAO validador = new InscripcionSesionDAO();
             if (!validador.tieneMembresiaVigente(conn, a.getIdSocio())) {
-                throw new SQLException("Regla de negocio: Acceso denegado. El socio no cuenta con membresía activa y pagada.");
+                throw new SQLException("Regla de negocio: Acceso denegado."
+                        + "El socio no cuenta con membresia activa y pagada.");
             }
-            String sql = "INSERT INTO Asistencia (id_socio, id_sucursal, fecha_ingreso, hora_ingreso) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO Asistencia (id_socio, id_sucursal,"
+                       + "fecha_ingreso, hora_ingreso) VALUES (?, ?, ?, ?)";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, a.getIdSocio());
                 ps.setInt(2, a.getIdSucursal());
@@ -61,7 +66,8 @@ public class AsistenciaDAO implements CrudDAO<Asistencia> {
     }
 
     public boolean actualizar(Asistencia a) throws SQLException {
-        String sql = "UPDATE Asistencia SET id_socio = ?, id_sucursal = ?, fecha_ingreso = ?, hora_ingreso = ? WHERE id_asistencia = ?";
+        String sql = "UPDATE Asistencia SET id_socio = ?, id_sucursal = ?,"
+                   + "fecha_ingreso = ?, hora_ingreso = ? WHERE id_asistencia = ?";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, a.getIdSocio());
@@ -82,10 +88,11 @@ public class AsistenciaDAO implements CrudDAO<Asistencia> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+    // Métodos para (CRUD) DAOs
 
     @Override
-    public boolean actualizar(Asistencia original, Asistencia cambios) throws SQLException {
+    public boolean actualizar(Asistencia original, Asistencia cambios)
+                              throws SQLException {
         cambios.setIdAsistencia(original.getIdAsistencia());
         return actualizar(cambios);
     }

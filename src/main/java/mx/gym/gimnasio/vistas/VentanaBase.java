@@ -31,17 +31,17 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
-import mx.gym.gimnasio.modelo.dao.CrudDAO;
+import mx.gym.gimnasio.modelo.dao.CruDAOS;
 
 /**
  * Ventana base para consultar y modificar una tabla de la BD (basada en la
  * ventana Inventario de ApretonV1).
  * <p>
- * Tiene la lista de registros, el buscador, el panel "Datos del registro" y
- * los botones Agregar, Guardar cambios, Eliminar y Limpiar. Cada tabla hereda
- * de esta clase y solo indica sus columnas y los campos de su formulario; las
- * altas, bajas y cambios se hacen aquí con el DAO de la tabla (CrudDAO).
- * <p>
+Tiene la lista de registros, el buscador, el panel "Datos del registro" y
+los botones Agregar, Guardar cambios, Eliminar y Limpiar. Cada tabla hereda
+de esta clase y solo indica sus columnas y los campos de su formulario; las
+altas, bajas y cambios se hacen aquí con el DAO de la tabla (CruDAOS).
+<p>
  * Cada ventana debe llamar a {@code inicializar()} al final de su constructor.
  *
  * @param <T> bean de la tabla (Socio, Pago, Clase, ...)
@@ -50,7 +50,7 @@ import mx.gym.gimnasio.modelo.dao.CrudDAO;
 public abstract class VentanaBase<T> extends JFrame {
 
     /** DAO de la tabla; hace las altas, bajas y cambios. */
-    protected final CrudDAO<T> dao;
+    protected final CruDAOS<T> dao;
     private final String titulo;
 
     /** Todos los registros de la tabla. */
@@ -75,7 +75,7 @@ public abstract class VentanaBase<T> extends JFrame {
      * @param titulo nombre de la tabla que se muestra en la ventana
      * @param dao    DAO de la tabla
      */
-    protected VentanaBase(String titulo, CrudDAO<T> dao) {
+    protected VentanaBase(String titulo, CruDAOS<T> dao) {
         this.titulo = titulo;
         this.dao = dao;
         this.registroSeleccionado = null;

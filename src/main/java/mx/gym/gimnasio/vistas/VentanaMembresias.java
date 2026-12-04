@@ -13,8 +13,6 @@ import mx.gym.gimnasio.modelo.dao.SocioDAO;
 
 /**
  * Consulta y modificación de la tabla Membresia.
- * Si el vencimiento se deja vacío se calcula con la duración del plan.
- * El DAO revisa que un socio no tenga dos membresías activas.
  *
  * @author hilce
  */
@@ -35,13 +33,15 @@ public class VentanaMembresias extends VentanaBase<Membresia> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Socio", "Plan", "Inicio", "Vencimiento", "Estado"};
+        return new String[]{"ID", "Socio", "Plan", "Inicio",
+                            "Vencimiento", "Estado"};
     }
 
     @Override
     protected Object[] fila(Membresia m) {
-        return new Object[]{m.getIdMembresia(), m.getNombreSocio(), m.getNombrePlan(),
-            m.getFechaInicio(), m.getFechaVencimiento(), m.getEstado()};
+        return new Object[]{m.getIdMembresia(), m.getNombreSocio(),
+            m.getNombrePlan(), m.getFechaInicio(), m.getFechaVencimiento(),
+            m.getEstado()};
     }
 
     @Override
@@ -55,9 +55,8 @@ public class VentanaMembresias extends VentanaBase<Membresia> {
         cmbPlan = agregarCombo("Plan:");
         txtInicio = agregarCampoFecha("Inicio:");
         txtVencimiento = agregarCampoFecha("Vencimiento:");
-        txtVencimiento.setToolTipText("Si lo deja vacío se calcula con la duración del plan");
-        cmbEstado = agregarOpciones("Estado:", false, "activa", "vencida", "congelada",
-                "cancelada");
+        cmbEstado = agregarOpciones("Estado:", false, "activa", "vencida",
+                "congelada", "cancelada");
     }
 
     @Override
@@ -81,10 +80,13 @@ public class VentanaMembresias extends VentanaBase<Membresia> {
                 Validacion.validarSeleccion(seleccion(cmbSocio), "un socio"),
                 Validacion.validarSeleccion(seleccion(cmbPlan), "un plan"),
                 Validacion.validarFecha(txtInicio.getText(), "Inicio"),
-                Validacion.validarFechaOpcional(txtVencimiento.getText(), "Vencimiento"),
-                Validacion.validarFechaNoAnterior(txtVencimiento.getText(), txtInicio.getText(),
-                        "El vencimiento no puede ser anterior a la fecha de inicio."),
-                Validacion.validarSeleccion(cmbEstado.getSelectedItem(), "un estado"));
+                Validacion.validarFechaOpcional(txtVencimiento.getText(),
+                                                "Vencimiento"),
+                Validacion.validarFechaNoAnterior(txtVencimiento.getText(),
+                    txtInicio.getText(), "El vencimiento no puede ser anterior"
+                    + "a la fecha de inicio."),
+                Validacion.validarSeleccion(cmbEstado.getSelectedItem(),
+                                            "un estado"));
     }
 
     @Override
@@ -94,9 +96,10 @@ public class VentanaMembresias extends VentanaBase<Membresia> {
         Date inicio = fecha(txtInicio);
         Date vencimiento = fechaONula(txtVencimiento);
         if (vencimiento == null) {
-            vencimiento = Date.valueOf(inicio.toLocalDate().plusDays(plan.getDuracionDias()));
+            vencimiento = Date.valueOf(inicio.toLocalDate().plusDays
+                                      (plan.getDuracionDias()));
         }
-        return new Membresia(0, socio.getIdSocio(), plan.getIdPlan(), inicio, vencimiento,
-                opcion(cmbEstado));
+        return new Membresia(0, socio.getIdSocio(), plan.getIdPlan(),
+                             inicio, vencimiento, opcion(cmbEstado));
     }
 }

@@ -10,8 +10,7 @@ import mx.gym.gimnasio.modelo.dao.SucursalCatalogoDAO;
 import mx.gym.gimnasio.modelo.dao.SucursalDAO;
 
 /**
- * Consulta y modificación de la tabla Sucursal_Catalogo (qué planes ofrece
- * cada sucursal).
+ * Consulta y modificación de la tabla Sucursal_Catalogo.
  *
  * @author hilce
  */

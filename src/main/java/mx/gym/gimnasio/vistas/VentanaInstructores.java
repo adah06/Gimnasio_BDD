@@ -30,7 +30,8 @@ public class VentanaInstructores extends VentanaBase<Instructor> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Nombre completo", "Sucursal base", "Encargado"};
+        return new String[]{"ID", "Nombre completo",
+                            "Sucursal base", "Encargado"};
     }
 
     @Override
@@ -55,29 +56,36 @@ public class VentanaInstructores extends VentanaBase<Instructor> {
     @Override
     protected void llenarFormulario(Instructor i) {
         txtNombre.setText(i.getNombreCompleto());
-        seleccionarPorId(cmbSucursal, i.getIdSucursalBase(), Sucursal::getIdSucursal);
-        seleccionarPorId(cmbEncargado, i.getIdEncargado(), Encargado::getIdEncargado);
+        seleccionarPorId(cmbSucursal, i.getIdSucursalBase(),
+                         Sucursal::getIdSucursal);
+        seleccionarPorId(cmbEncargado, i.getIdEncargado(),
+                         Encargado::getIdEncargado);
     }
 
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
-                Validacion.validarTexto(txtNombre.getText(), "Nombre completo", 120),
-                Validacion.validarSeleccion(seleccion(cmbSucursal), "una sucursal base"),
-                Validacion.validarSeleccion(seleccion(cmbEncargado), "un encargado"));
+                Validacion.validarTexto(txtNombre.getText(),
+                                        "Nombre completo", 120),
+                Validacion.validarSeleccion(seleccion(cmbSucursal),
+                                            "una sucursal base"),
+                Validacion.validarSeleccion(seleccion(cmbEncargado),
+                                            "un encargado"));
     }
 
     @Override
     protected Instructor crearDesdeFormulario() {
         Sucursal sucursal = seleccion(cmbSucursal);
         Encargado encargado = seleccion(cmbEncargado);
-        Instructor instructor = new Instructor(0, sucursal.getIdSucursal(), texto(txtNombre));
+        Instructor instructor = new Instructor(0, sucursal.getIdSucursal(),
+                                               texto(txtNombre));
         instructor.setIdEncargado(encargado.getIdEncargado());
         return instructor;
     }
 
     @Override
     protected String avisoAlEliminar(Instructor i) {
-        return "También se borrarán sus horarios, su disponibilidad y sus disciplinas asignadas.";
+        return "También se borraran los horarios, su disponibilidad y"
+             + "sus disciplinas asignadas.";
     }
 }

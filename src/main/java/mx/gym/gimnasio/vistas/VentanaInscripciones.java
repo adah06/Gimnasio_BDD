@@ -11,7 +11,6 @@ import mx.gym.gimnasio.modelo.dao.SocioDAO;
 
 /**
  * Consulta y modificación de la tabla Inscripcion_Sesion.
- * El DAO revisa que el socio tenga membresía vigente y que haya cupo.
  *
  * @author hilce
  */
@@ -29,7 +28,8 @@ public class VentanaInscripciones extends VentanaBase<InscripcionSesion> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID socio", "Socio", "ID sesión", "Sesión", "Fecha de inscripción"};
+        return new String[]{"ID socio", "Socio", "ID sesión", "Sesión",
+                            "Fecha de inscripción"};
     }
 
     @Override
@@ -46,7 +46,8 @@ public class VentanaInscripciones extends VentanaBase<InscripcionSesion> {
     @Override
     protected void crearCampos() {
         cmbSocio = agregarCombo("Socio:");
-        cmbSesion = agregarCombo("Sesión:", (Sesion s) -> s + " - " + s.getDescripcionClase());
+        cmbSesion = agregarCombo("Sesión:", (Sesion s) -> s + " - " +
+                                 s.getDescripcionClase());
     }
 
     @Override
@@ -72,6 +73,7 @@ public class VentanaInscripciones extends VentanaBase<InscripcionSesion> {
     protected InscripcionSesion crearDesdeFormulario() {
         Socio socio = seleccion(cmbSocio);
         Sesion sesion = seleccion(cmbSesion);
-        return new InscripcionSesion(socio.getIdSocio(), sesion.getIdSesion(), null);
+        return new InscripcionSesion(socio.getIdSocio(),
+                                     sesion.getIdSesion(), null);
     }
 }

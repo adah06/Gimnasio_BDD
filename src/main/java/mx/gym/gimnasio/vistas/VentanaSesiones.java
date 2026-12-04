@@ -9,9 +9,7 @@ import mx.gym.gimnasio.modelo.dao.ClaseDAO;
 import mx.gym.gimnasio.modelo.dao.SesionDAO;
 
 /**
- * Consulta y modificación de la tabla Sesion (cada fecha en que se imparte
- * una clase).
- *
+ * Consulta y modificación de la tabla Sesion
  * @author hilce
  */
 public class VentanaSesiones extends VentanaBase<Sesion> {
@@ -32,7 +30,8 @@ public class VentanaSesiones extends VentanaBase<Sesion> {
 
     @Override
     protected Object[] fila(Sesion s) {
-        return new Object[]{s.getIdSesion(), s.getDescripcionClase(), s.getFechaSesion()};
+        return new Object[]{s.getIdSesion(), s.getDescripcionClase(),
+                                             s.getFechaSesion()};
     }
 
     @Override

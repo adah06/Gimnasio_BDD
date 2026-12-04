@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.clases.InstructorDisciplina;
  *
  * @author hilce
  */
-public class InstructorDisciplinaDAO implements CrudDAO<InstructorDisciplina> {
+public class InstructorDisciplinaDAO implements CruDAOS<InstructorDisciplina> {
     public List<InstructorDisciplina> obtenerTodos() throws SQLException {
         List<InstructorDisciplina> lista = new ArrayList<>();
         String sql = "SELECT id.id_instructor, i.nombre_completo AS nombre_instructor, "

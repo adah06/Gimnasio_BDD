@@ -20,7 +20,8 @@ public class DisponibilidadInstructor {
     public DisponibilidadInstructor() {
     }
 
-    public DisponibilidadInstructor(int idDispInstructor, int idInstructor, int idDisciplina, int idHorarioSemanal, boolean disponible) {
+    public DisponibilidadInstructor(int idDispInstructor, int idInstructor,
+                   int idDisciplina, int idHorarioSemanal, boolean disponible) {
         this.idDispInstructor = idDispInstructor;
         this.idInstructor = idInstructor;
         this.idDisciplina = idDisciplina;

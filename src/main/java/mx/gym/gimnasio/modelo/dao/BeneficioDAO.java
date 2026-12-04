@@ -17,15 +17,17 @@ import mx.gym.gimnasio.modelo.beans.membresias.Beneficio;
  *
  * @author hilce
  */
-public class BeneficioDAO implements CrudDAO<Beneficio> {
+public class BeneficioDAO implements CruDAOS<Beneficio> {
     public List<Beneficio> obtenerTodos() throws SQLException {
         List<Beneficio> lista = new ArrayList<>();
-        String sql = "SELECT id_beneficio, nombre FROM Beneficio ORDER BY id_beneficio";
+        String sql = "SELECT id_beneficio, nombre FROM Beneficio ORDER BY"
+                   + "id_beneficio";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                lista.add(new Beneficio(rs.getInt("id_beneficio"), rs.getString("nombre")));
+                lista.add(new Beneficio(rs.getInt("id_beneficio"),
+                          rs.getString("nombre")));
             }
         }
         return lista;
@@ -59,10 +61,11 @@ public class BeneficioDAO implements CrudDAO<Beneficio> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+    // Métodos para (CRUD) DAOs
 
     @Override
-    public boolean actualizar(Beneficio original, Beneficio cambios) throws SQLException {
+    public boolean actualizar(Beneficio original, Beneficio cambios)
+                              throws SQLException {
         cambios.setIdBeneficio(original.getIdBeneficio());
         return actualizar(cambios);
     }

@@ -10,7 +10,6 @@ import mx.gym.gimnasio.modelo.dao.SucursalDAO;
 
 /**
  * Consulta y modificación de la tabla Maquina.
- * La llave es (sucursal, núm. inventario); al editar no se pueden cambiar.
  *
  * @author hilce
  */
@@ -32,21 +31,21 @@ public class VentanaMaquinas extends VentanaBase<Maquina> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"Sucursal", "Núm. inventario", "Tipo", "Marca", "Adquisición",
-            "Estado", "Último mantenimiento"};
+        return new String[]{"Sucursal", "Núm. inventario", "Tipo",
+                    "Marca", "Adquisición", "Estado", "Último mantenimiento"};
     }
 
     @Override
     protected Object[] fila(Maquina m) {
-        return new Object[]{m.getNombreSucursal(), m.getNumInventario(), m.getTipo(),
-            m.getMarca(), m.getFechaAdquisicion(), m.getEstado(),
+        return new Object[]{m.getNombreSucursal(), m.getNumInventario(),
+            m.getTipo(), m.getMarca(), m.getFechaAdquisicion(), m.getEstado(),
             m.getFechaUltimoMantenimiento()};
     }
 
     @Override
     protected String describir(Maquina m) {
-        return m.getTipo() + " " + m.getMarca() + " (inventario " + m.getNumInventario()
-                + ", " + m.getNombreSucursal() + ")";
+        return m.getTipo() + " " + m.getMarca() + " (inventario " +
+               m.getNumInventario() + ", " + m.getNombreSucursal() + ")";
     }
 
     @Override
@@ -56,7 +55,8 @@ public class VentanaMaquinas extends VentanaBase<Maquina> {
         txtTipo = agregarCampoTexto("Tipo:");
         txtMarca = agregarCampoTexto("Marca:");
         txtAdquisicion = agregarCampoFecha("Adquisición:");
-        cmbEstado = agregarOpciones("Estado:", false, "operativo", "mantenimiento", "fuera");
+        cmbEstado = agregarOpciones("Estado:", false, "operativo",
+                                    "mantenimiento", "fuera");
         txtUltimoMantenimiento = agregarCampoFecha("Últ. mantenimiento:");
     }
 
@@ -73,7 +73,8 @@ public class VentanaMaquinas extends VentanaBase<Maquina> {
 
     @Override
     protected void llenarFormulario(Maquina m) {
-        seleccionarPorId(cmbSucursal, m.getIdSucursal(), Sucursal::getIdSucursal);
+        seleccionarPorId(cmbSucursal, m.getIdSucursal(),
+                         Sucursal::getIdSucursal);
         txtNumInventario.setText(String.valueOf(m.getNumInventario()));
         txtTipo.setText(m.getTipo());
         txtMarca.setText(m.getMarca());
@@ -85,30 +86,32 @@ public class VentanaMaquinas extends VentanaBase<Maquina> {
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
-                Validacion.validarSeleccion(seleccion(cmbSucursal), "una sucursal"),
-                Validacion.validarEntero(txtNumInventario.getText(), "Núm. inventario",
-                        1, Integer.MAX_VALUE),
+                Validacion.validarSeleccion(seleccion(cmbSucursal),
+                                            "una sucursal"),
+                Validacion.validarEntero(txtNumInventario.getText(),
+                                         "Num. inventario", 1, Integer.MAX_VALUE),
                 Validacion.validarTexto(txtTipo.getText(), "Tipo", 60),
                 Validacion.validarTexto(txtMarca.getText(), "Marca", 60),
-                Validacion.validarFecha(txtAdquisicion.getText(), "Adquisición"),
-                Validacion.validarSeleccion(cmbEstado.getSelectedItem(), "un estado"),
+                Validacion.validarFecha(txtAdquisicion.getText(),"Adquisición"),
+                Validacion.validarSeleccion(cmbEstado.getSelectedItem(),
+                                            "un estado"),
                 Validacion.validarFechaOpcional(txtUltimoMantenimiento.getText(),
-                        "Últ. mantenimiento"),
+                                                "Ult. mantenimiento"),
                 Validacion.validarFechaNoAnterior(txtUltimoMantenimiento.getText(),
-                        txtAdquisicion.getText(), "El último mantenimiento no puede ser "
-                        + "anterior a la fecha de adquisición."));
+                        txtAdquisicion.getText(), "El ultimo mantenimiento"
+                       + "no puede ser anterior a la fecha de adquisición."));
     }
 
     @Override
     protected Maquina crearDesdeFormulario() {
         Sucursal sucursal = seleccion(cmbSucursal);
-        return new Maquina(sucursal.getIdSucursal(), entero(txtNumInventario), texto(txtTipo),
-                texto(txtMarca), fecha(txtAdquisicion), opcion(cmbEstado),
-                fechaONula(txtUltimoMantenimiento));
+        return new Maquina(sucursal.getIdSucursal(), entero(txtNumInventario),
+                texto(txtTipo), texto(txtMarca), fecha(txtAdquisicion),
+                opcion(cmbEstado), fechaONula(txtUltimoMantenimiento));
     }
 
     @Override
     protected String avisoAlEliminar(Maquina m) {
-        return "También se borrará su disponibilidad de equipo.";
+        return "También se borrará la disponibilidad de equipo.";
     }
 }

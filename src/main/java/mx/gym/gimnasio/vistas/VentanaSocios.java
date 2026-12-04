@@ -26,15 +26,15 @@ public class VentanaSocios extends VentanaBase<Socio> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Nombre completo", "Nacimiento", "Calle", "Colonia",
-            "Ciudad", "C.P.", "Correo electrónico"};
+        return new String[]{"ID", "Nombre completo", "Nacimiento", "Calle",
+                            "Colonia", "Ciudad", "C.P.", "Correo electrónico"};
     }
 
     @Override
     protected Object[] fila(Socio s) {
-        return new Object[]{s.getIdSocio(), s.getNombreCompleto(), s.getFechaNacimiento(),
-            s.getCalle(), s.getColonia(), s.getCiudad(), s.getCodigoPostal(),
-            s.getCorreoElectronico()};
+        return new Object[]{s.getIdSocio(), s.getNombreCompleto(), 
+            s.getFechaNacimiento(), s.getCalle(), s.getColonia(), s.getCiudad(),
+            s.getCodigoPostal(), s.getCorreoElectronico()};
     }
 
     @Override
@@ -62,8 +62,10 @@ public class VentanaSocios extends VentanaBase<Socio> {
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
-                Validacion.validarTexto(txtNombre.getText(), "Nombre completo", 120),
-                Validacion.validarFechaNoFutura(txtNacimiento.getText(), "Nacimiento"),
+                Validacion.validarTexto(txtNombre.getText(),
+                                        "Nombre completo", 120),
+                Validacion.validarFechaNoFutura(txtNacimiento.getText(),
+                                                "Nacimiento"),
                 Validacion.validarTexto(txtCalle.getText(), "Calle", 100),
                 Validacion.validarTexto(txtColonia.getText(), "Colonia", 80),
                 Validacion.validarTexto(txtCiudad.getText(), "Ciudad", 80),
@@ -73,8 +75,9 @@ public class VentanaSocios extends VentanaBase<Socio> {
 
     @Override
     protected Socio crearDesdeFormulario() {
-        return new Socio(0, texto(txtNombre), fecha(txtNacimiento), texto(txtCalle),
-                texto(txtColonia), texto(txtCiudad), texto(txtCodigoPostal), texto(txtCorreo));
+        return new Socio(0, texto(txtNombre), fecha(txtNacimiento),
+                            texto(txtCalle), texto(txtColonia), texto(txtCiudad),
+                            texto(txtCodigoPostal),texto(txtCorreo));
     }
 
     @Override

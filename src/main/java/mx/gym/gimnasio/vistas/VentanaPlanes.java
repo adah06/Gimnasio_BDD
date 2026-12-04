@@ -27,7 +27,8 @@ public class VentanaPlanes extends VentanaBase<Plan> {
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Nombre", "Plan base", "Duración (días)", "Precio"};
+        return new String[]{"ID", "Nombre", "Plan base",
+                            "Duración (días)", "Precio"};
     }
 
     @Override
@@ -72,18 +73,21 @@ public class VentanaPlanes extends VentanaBase<Plan> {
     protected String validarFormulario() {
         Plan base = seleccion(cmbPlanBase);
         Plan editando = getRegistroSeleccionado();
-        if (base != null && editando != null && base.getIdPlan() == editando.getIdPlan()) {
+        if (base != null && editando != null && base.getIdPlan() == 
+                                        editando.getIdPlan()) {
             return "Un plan no puede ser su propio plan base.";
         }
         return Validacion.primerError(
                 Validacion.validarTexto(txtNombre.getText(), "Nombre", 60),
-                Validacion.validarEntero(txtDuracion.getText(), "Duración (días)", 1, 3650),
+                Validacion.validarEntero(txtDuracion.getText(),
+                                         "Duración (días)", 1, 3650),
                 Validacion.validarMonto(txtPrecio.getText(), "Precio", true));
     }
 
     @Override
     protected Plan crearDesdeFormulario() {
-        Plan plan = new Plan(0, texto(txtNombre), entero(txtDuracion), decimal(txtPrecio));
+        Plan plan = new Plan(0, texto(txtNombre), entero(txtDuracion),
+                                      decimal(txtPrecio));
         Plan base = seleccion(cmbPlanBase);
         plan.setIdPlanBase(base == null ? null : base.getIdPlan());
         return plan;
@@ -91,7 +95,8 @@ public class VentanaPlanes extends VentanaBase<Plan> {
 
     @Override
     protected String avisoAlEliminar(Plan p) {
-        return "También se le quitarán sus beneficios y las sucursales que lo ofrecen; "
-                + "los planes que lo usan como base quedarán sin plan base.";
+        return "También se le eliminaran sus beneficios y las sucursales "
+                + "que lo ofrecen.; Los planes que lo usan como base quedarán "
+                + "sin plan base.";
     }
 }

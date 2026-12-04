@@ -17,10 +17,11 @@ import mx.gym.gimnasio.modelo.beans.socios.ContactoEmergencia;
  *
  * @author hilce
  */
-public class ContactoEmergenciaDAO implements CrudDAO<ContactoEmergencia> {
+public class ContactoEmergenciaDAO implements CruDAOS<ContactoEmergencia> {
     public List<ContactoEmergencia> obtenerTodos() throws SQLException {
         List<ContactoEmergencia> lista = new ArrayList<>();
-        String sql = "SELECT id_socio, telefono, nombre FROM Contacto_Emergencia ORDER BY id_socio, nombre";
+        String sql = "SELECT id_socio, telefono, nombre FROM"
+                   + "Contacto_Emergencia ORDER BY id_socio, nombre";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -37,7 +38,8 @@ public class ContactoEmergenciaDAO implements CrudDAO<ContactoEmergencia> {
 
     public List<ContactoEmergencia> obtenerPorSocio(int idSocio) throws SQLException {
         List<ContactoEmergencia> lista = new ArrayList<>();
-        String sql = "SELECT id_socio, telefono, nombre FROM Contacto_Emergencia WHERE id_socio = ?";
+        String sql = "SELECT id_socio, telefono, nombre FROM"
+                   + "Contacto_Emergencia WHERE id_socio = ?";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idSocio);
@@ -68,9 +70,11 @@ public class ContactoEmergenciaDAO implements CrudDAO<ContactoEmergencia> {
 
     public boolean insertar(ContactoEmergencia c) throws SQLException {
         if (contarContactosSocio(c.getIdSocio()) >= 3) {
-            throw new SQLException("Regla de negocio: Un socio no puede tener más de 3 contactos de emergencia.");
+            throw new SQLException("Regla de negocio: Un socio no puede"
+                                 + "tener mas de 3 contactos de emergencia.");
         }
-        String sql = "INSERT INTO Contacto_Emergencia (id_socio, telefono, nombre) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO Contacto_Emergencia"
+                   + "(id_socio, telefono, nombre) VALUES (?, ?, ?)";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, c.getIdSocio());
@@ -80,8 +84,10 @@ public class ContactoEmergenciaDAO implements CrudDAO<ContactoEmergencia> {
         }
     }
 
-    public boolean actualizar(int idSocio, String telefonoOriginal, ContactoEmergencia nuevo) throws SQLException {
-        String sql = "UPDATE Contacto_Emergencia SET telefono = ?, nombre = ? WHERE id_socio = ? AND telefono = ?";
+    public boolean actualizar(int idSocio, String telefonoOriginal,
+                              ContactoEmergencia nuevo) throws SQLException {
+        String sql = "UPDATE Contacto_Emergencia SET telefono = ?,"
+                   + "nombre = ? WHERE id_socio = ? AND telefono = ?";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nuevo.getTelefono());
@@ -94,9 +100,11 @@ public class ContactoEmergenciaDAO implements CrudDAO<ContactoEmergencia> {
 
     public boolean eliminar(int idSocio, String telefono) throws SQLException {
         if (contarContactosSocio(idSocio) <= 1) {
-            throw new SQLException("Regla de negocio: Todo socio debe conservar al menos 1 contacto de emergencia.");
+            throw new SQLException("Regla de negocio: Todo socio debe"
+                            + "conservar al menos 1 contacto de emergencia.");
         }
-        String sql = "DELETE FROM Contacto_Emergencia WHERE id_socio = ? AND telefono = ?";
+        String sql = "DELETE FROM Contacto_Emergencia WHERE id_socio = ? AND"
+                   + "telefono = ?";
         try (Connection conn = MySQLConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idSocio);
@@ -105,10 +113,11 @@ public class ContactoEmergenciaDAO implements CrudDAO<ContactoEmergencia> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO (llave: id_socio + telefono) -----
+     // Métodos para (CRUD) DAOs
 
     @Override
-    public boolean actualizar(ContactoEmergencia original, ContactoEmergencia cambios) throws SQLException {
+    public boolean actualizar(ContactoEmergencia original,
+                              ContactoEmergencia cambios) throws SQLException {
         return actualizar(original.getIdSocio(), original.getTelefono(), cambios);
     }
 

@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.membresias.PlanBeneficio;
  *
  * @author hilce
  */
-public class PlanBeneficioDAO implements CrudDAO<PlanBeneficio> {
+public class PlanBeneficioDAO implements CruDAOS<PlanBeneficio> {
     public List<PlanBeneficio> obtenerTodos() throws SQLException {
         List<PlanBeneficio> lista = new ArrayList<>();
         String sql = "SELECT pb.id_catalogoPlanes, p.nombre AS nombre_plan, pb.id_beneficio, b.nombre AS nombre_beneficio "

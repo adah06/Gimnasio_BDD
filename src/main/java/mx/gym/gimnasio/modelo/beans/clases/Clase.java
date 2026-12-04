@@ -19,9 +19,9 @@ public class Clase {
     private Time horaInicio;
     private Time horaFin;
     private int cupoMaximo;
-    private String nombreSucursal;   // Auxiliar 
-    private String nombreDisciplina; // Auxiliar 
-    private String nombreInstructor; // Auxiliar 
+    private String nombreSucursal;    
+    private String nombreDisciplina;  
+    private String nombreInstructor; 
 
     public Clase() {
     }

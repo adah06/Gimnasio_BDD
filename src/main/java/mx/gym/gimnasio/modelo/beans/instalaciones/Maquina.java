@@ -16,9 +16,9 @@ public class Maquina {
     private String tipo;
     private String marca;
     private Date fechaAdquisicion;
-    private String estado; // operativo, mantenimiento, fuera
+    private String estado;
     private Date fechaUltimoMantenimiento;
-    private String nombreSucursal; // Auxiliar
+    private String nombreSucursal;
 
     public Maquina() {
     }

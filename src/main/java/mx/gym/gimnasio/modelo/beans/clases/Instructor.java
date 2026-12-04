@@ -13,8 +13,8 @@ public class Instructor {
     private int idSucursalBase;
     private int idEncargado;
     private String nombreCompleto;
-    private String nombreEncargado;    //Auxiliar
-    private String nombreSucursalBase; // Auxiliar
+    private String nombreEncargado;
+    private String nombreSucursalBase;
 
     public Instructor() {
     }

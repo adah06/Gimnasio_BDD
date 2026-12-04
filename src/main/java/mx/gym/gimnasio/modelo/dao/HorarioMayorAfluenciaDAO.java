@@ -15,7 +15,7 @@ import mx.gym.gimnasio.modelo.beans.clases.HorarioMayorAfluencia;
  *
  * @author hilce
  */
-public class HorarioMayorAfluenciaDAO implements CrudDAO<HorarioMayorAfluencia> {
+public class HorarioMayorAfluenciaDAO implements CruDAOS<HorarioMayorAfluencia> {
 
     @Override
     public List<HorarioMayorAfluencia> obtenerTodos() throws SQLException {

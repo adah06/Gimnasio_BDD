@@ -24,7 +24,9 @@ public class DisponibilidadEquipo {
     public DisponibilidadEquipo() {
     }
 
-    public DisponibilidadEquipo(int idDispEquipo, int idSucursal, int numInventario, String diaSemana, Time horaInicio, Time horaFin, int cantidadTotal, int cantidadOcupada) {
+    public DisponibilidadEquipo(int idDispEquipo, int idSucursal,
+             int numInventario, String diaSemana, Time horaInicio, Time horaFin,
+             int cantidadTotal, int cantidadOcupada) {
         this.idDispEquipo = idDispEquipo;
         this.idSucursal = idSucursal;
         this.numInventario = numInventario;

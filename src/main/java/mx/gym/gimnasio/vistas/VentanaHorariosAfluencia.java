@@ -16,8 +16,7 @@ import mx.gym.gimnasio.modelo.dao.HorarioSemanalDAO;
 import mx.gym.gimnasio.modelo.dao.SucursalDAO;
 
 /**
- * Consulta y modificación de la tabla Horario_MayorAfluencia
- * (un registro por horario semanal).
+ * Consulta y modificación de la tabla Horario_MayorAfluencia.
  *
  * @author hilce
  */
@@ -40,15 +39,16 @@ public class VentanaHorariosAfluencia extends VentanaBase<HorarioMayorAfluencia>
 
     @Override
     protected String[] columnas() {
-        return new String[]{"ID", "Horario semanal", "Sucursal", "Fecha", "Nivel",
-            "Asistencias promedio", "Observaciones"};
+        return new String[]{"ID", "Horario semanal", "Sucursal", "Fecha",
+            "Nivel", "Asistencias promedio", "Observaciones"};
     }
 
     @Override
     protected Object[] fila(HorarioMayorAfluencia a) {
-        return new Object[]{a.getIdMayorAfluencia(), horarios.get(a.getIdHorarioSemanal()),
-            a.getNombreSucursal(), a.getFecha(), a.getNivelAfluencia(),
-            a.getAsistenciasPromedio(), a.getObservaciones()};
+        return new Object[]{a.getIdMayorAfluencia(),
+            horarios.get(a.getIdHorarioSemanal()), a.getNombreSucursal(),
+            a.getFecha(), a.getNivelAfluencia(), a.getAsistenciasPromedio(),
+            a.getObservaciones()};
     }
 
     @Override
@@ -61,13 +61,13 @@ public class VentanaHorariosAfluencia extends VentanaBase<HorarioMayorAfluencia>
         txtAsistencias = agregarCampoTexto("Asist. promedio:");
         txtObservaciones = agregarCampoTexto("Observaciones:");
 
-        // Al elegir un horario se propone su misma sucursal
         cmbHorario.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 HorarioSemanal h = seleccion(cmbHorario);
                 if (h != null) {
-                    seleccionarPorId(cmbSucursal, h.getIdSucursal(), Sucursal::getIdSucursal);
+                    seleccionarPorId(cmbSucursal, h.getIdSucursal(),
+                                     Sucursal::getIdSucursal);
                 }
             }
         });
@@ -86,24 +86,30 @@ public class VentanaHorariosAfluencia extends VentanaBase<HorarioMayorAfluencia>
 
     @Override
     protected void llenarFormulario(HorarioMayorAfluencia a) {
-        seleccionarPorId(cmbHorario, a.getIdHorarioSemanal(), HorarioSemanal::getIdHorarioSemanal);
-        seleccionarPorId(cmbSucursal, a.getIdSucursal(), Sucursal::getIdSucursal);
+        seleccionarPorId(cmbHorario, a.getIdHorarioSemanal(),
+                         HorarioSemanal::getIdHorarioSemanal);
+        seleccionarPorId(cmbSucursal, a.getIdSucursal(),
+                         Sucursal::getIdSucursal);
         txtFecha.setText(mostrar(a.getFecha()));
         cmbNivel.setSelectedItem(a.getNivelAfluencia());
         txtAsistencias.setText(mostrar(a.getAsistenciasPromedio()));
-        txtObservaciones.setText(a.getObservaciones() == null ? "" : a.getObservaciones());
+        txtObservaciones.setText(a.getObservaciones() ==
+                                 null ? "" : a.getObservaciones());
     }
 
     @Override
     protected String validarFormulario() {
         return Validacion.primerError(
-                Validacion.validarSeleccion(seleccion(cmbHorario), "un horario semanal"),
-                Validacion.validarSeleccion(seleccion(cmbSucursal), "una sucursal"),
+                Validacion.validarSeleccion(seleccion(cmbHorario),
+                                            "un horario semanal"),
+                Validacion.validarSeleccion(seleccion(cmbSucursal),
+                                            "una sucursal"),
                 Validacion.validarFecha(txtFecha.getText(), "Fecha"),
                 Validacion.validarTexto(opcion(cmbNivel), "Nivel", 30),
                 Validacion.validarEnteroOpcional(txtAsistencias.getText(),
                         "Asistencias promedio", 0, 100000),
-                Validacion.validarTextoOpcional(txtObservaciones.getText(), "Observaciones", 150));
+                Validacion.validarTextoOpcional(txtObservaciones.getText(),
+                                                "Observaciones", 150));
     }
 
     @Override

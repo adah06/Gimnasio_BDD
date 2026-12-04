@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.instalaciones.Empresa;
  *
  * @author hilce
  */
-public class EmpresaDAO implements CrudDAO<Empresa> {
+public class EmpresaDAO implements CruDAOS<Empresa> {
     public List<Empresa> obtenerTodos() throws SQLException {
         List<Empresa> lista = new ArrayList<>();
         String sql = "SELECT id_empresa, nombre, `año_inicio` FROM Empresa ORDER BY id_empresa";
@@ -61,7 +61,7 @@ public class EmpresaDAO implements CrudDAO<Empresa> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+    // ----- Métodos de la interfaz CruDAOS -----
 
     @Override
     public boolean actualizar(Empresa original, Empresa cambios) throws SQLException {

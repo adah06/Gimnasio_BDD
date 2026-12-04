@@ -17,7 +17,7 @@ import mx.gym.gimnasio.modelo.beans.membresias.Membresia;
  *
  * @author hilce
  */
-public class MembresiaDAO implements CrudDAO<Membresia> {
+public class MembresiaDAO implements CruDAOS<Membresia> {
     public List<Membresia> obtenerTodos() throws SQLException {
         List<Membresia> lista = new ArrayList<>();
         String sql = "SELECT m.id_membresia, m.id_socio, s.nombre_completo AS nombre_socio, "
@@ -101,7 +101,7 @@ public class MembresiaDAO implements CrudDAO<Membresia> {
         }
     }
 
-    // ----- Métodos de la interfaz CrudDAO -----
+    // ----- Métodos de la interfaz CruDAOS -----
 
     @Override
     public boolean actualizar(Membresia original, Membresia cambios) throws SQLException {

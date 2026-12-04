@@ -11,8 +11,8 @@ package mx.gym.gimnasio.modelo.beans.clases;
 public class InstructorDisciplina {
     private int idInstructor;
     private int idDisciplina;
-    private String nombreInstructor; // Auxiliar 
-    private String nombreDisciplina; // Auxiliar
+    private String nombreInstructor; 
+    private String nombreDisciplina;
 
     public InstructorDisciplina() {
     }

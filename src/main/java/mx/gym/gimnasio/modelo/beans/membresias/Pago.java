@@ -19,8 +19,8 @@ public class Pago {
     private double monto;
     private String metodoPago;
     private String periodoCubierto;
-    private String nombreEmpresa; //Auxiliar
-    private String nombreSocio;   // Auxiliar
+    private String nombreEmpresa;
+    private String nombreSocio;
 
     public Pago() {
     }

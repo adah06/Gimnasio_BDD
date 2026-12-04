@@ -17,7 +17,7 @@ public class Sucursal {
     private String codigoPostal;
     private String telefono;
     private String horarioAtencion;
-    private String nombreEmpresa; //Auxiliar
+    private String nombreEmpresa;
 
     public Sucursal() {
     }
